@@ -1,0 +1,186 @@
+'use client'
+
+import { useEffect, useRef, useState } from 'react'
+import { kodaContent } from '@/content/koda'
+import { Container } from '@/components/ui/Container'
+import { Eyebrow } from '@/components/ui/Eyebrow'
+import { Button } from '@/components/ui/Button'
+import { PlaceholderBadge } from '@/components/ui/PlaceholderBadge'
+import KodaViewerClient from '@/components/three/KodaViewerClient'
+
+export default function Hero() {
+  const sectionRef = useRef<HTMLElement>(null)
+  const [scrollProgress, setScrollProgress] = useState(0)
+  const [pointerOffset, setPointerOffset] = useState({ x: 0, y: 0 })
+  const [listening, setListening] = useState(false)
+
+  useEffect(() => {
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)')
+    if (mq.matches) return
+
+    let raf = 0
+    const updateScroll = () => {
+      raf = 0
+      const el = sectionRef.current
+      if (!el) return
+      const rect = el.getBoundingClientRect()
+      const total = Math.max(rect.height, 1)
+      const p = Math.min(Math.max(-rect.top / total, 0), 1)
+      setScrollProgress(p)
+    }
+
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(updateScroll)
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => {
+      if (raf) cancelAnimationFrame(raf)
+      window.removeEventListener('scroll', onScroll)
+    }
+  }, [])
+
+  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType === 'touch') return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const r = e.currentTarget.getBoundingClientRect()
+    const x = ((e.clientX - r.left) / r.width - 0.5) * 14
+    const y = ((e.clientY - r.top) / r.height - 0.5) * 10
+    setPointerOffset({ x, y })
+  }
+
+  const openFilmModal = () => {
+    window.dispatchEvent(new CustomEvent('koda:open-film'))
+  }
+
+  return (
+    <section
+      id="overview"
+      ref={sectionRef}
+      className="koda-hero-mesh relative overflow-x-clip bg-koda-bg pt-24 pb-14 text-koda-text sm:pt-32 sm:pb-20"
+    >
+      <Container className="relative z-10">
+        <div className="mx-auto max-w-3xl text-center">
+          <Eyebrow>{kodaContent.hero.eyebrow}</Eyebrow>
+
+          <h1 className="mt-5 font-display text-koda-display text-koda-text">
+            {kodaContent.hero.headlineLine1}{' '}
+            <span className="koda-wordmark">
+              KOD<span className="accent">A</span>
+            </span>{' '}
+            {kodaContent.hero.headlineSuffix}
+          </h1>
+
+          <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-koda-muted sm:text-base">
+            {kodaContent.hero.subhead}
+          </p>
+
+          <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
+            <Button href="#reserve" size="md" magnetic>
+              <span>{kodaContent.hero.primaryCta}</span>
+              <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
+                arrow_forward
+              </span>
+            </Button>
+            <Button variant="secondary" size="md" onClick={openFilmModal}>
+              <span className="material-symbols-outlined text-[18px] text-koda-primary-text" aria-hidden="true">
+                play_circle
+              </span>
+              <span>{kodaContent.hero.secondaryCta}</span>
+            </Button>
+          </div>
+
+          <ul className="mt-6 flex flex-wrap items-center justify-center gap-2">
+            {kodaContent.hero.trustChips.map((chip) => (
+              <li
+                key={chip.id}
+                className="inline-flex items-center gap-1.5 rounded-full border border-koda-border bg-koda-surface/85 px-3 py-1 text-xs font-medium text-koda-text shadow-koda-sm"
+              >
+                <span
+                  className="material-symbols-outlined text-[14px] text-koda-primary-text"
+                  aria-hidden="true"
+                >
+                  {chip.icon}
+                </span>
+                <span>{chip.label}</span>
+                <PlaceholderBadge show={Boolean(chip.isPlaceholder)} />
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        {/* 3D Device Hero Stage */}
+        <div
+          onPointerMove={handlePointerMove}
+          onPointerLeave={() => setPointerOffset({ x: 0, y: 0 })}
+          className="relative mx-auto mt-9 max-w-4xl sm:mt-11"
+        >
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[78%] w-[78%] -translate-x-1/2 -translate-y-1/2 rounded-full blur-3xl transition-opacity duration-500"
+            style={{
+              background: listening
+                ? 'radial-gradient(circle, rgba(143, 201, 255, 0.28) 0%, rgba(255, 92, 58, 0.22) 45%, transparent 72%)'
+                : 'radial-gradient(circle, rgba(255, 92, 58, 0.22) 0%, rgba(27, 42, 74, 0.14) 50%, transparent 74%)',
+            }}
+          />
+
+          <div className="koda-glass relative overflow-hidden rounded-koda-lg p-3 shadow-koda-lg sm:p-4">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-koda-border px-2 pb-2.5 sm:px-3">
+              <div className="flex items-center gap-2 text-xs font-medium text-koda-muted">
+                <span
+                  className={`h-2 w-2 rounded-full ${
+                    listening ? 'bg-koda-glow shadow-[0_0_8px_#8FC9FF]' : 'bg-koda-primary'
+                  }`}
+                  aria-hidden="true"
+                />
+                <span>
+                  {listening
+                    ? 'Listening active — 12 mics & "A" groove illuminated'
+                    : 'Drag to orbit · Press the power edge to test listening'}
+                </span>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => setListening((v) => !v)}
+                aria-pressed={listening}
+                className="inline-flex min-h-[32px] items-center gap-1.5 rounded-full border border-koda-border-strong bg-koda-surface px-3 py-1 text-xs font-semibold text-koda-text transition-colors hover:bg-koda-surface-2"
+              >
+                <span className="material-symbols-outlined text-[15px] text-koda-primary-text" aria-hidden="true">
+                  power_settings_new
+                </span>
+                <span>{listening ? 'Stop demo' : 'Test listening'}</span>
+              </button>
+            </div>
+
+            <div
+              className="relative aspect-[4/3] w-full transition-transform duration-300 ease-koda sm:aspect-[16/9]"
+              style={{
+                transform: `translate3d(${pointerOffset.x * 0.4}px, ${pointerOffset.y * 0.4}px, 0)`,
+              }}
+            >
+              <KodaViewerClient
+                scrollProgress={scrollProgress}
+                listening={listening}
+                onListeningChange={setListening}
+              />
+            </div>
+
+            <div className="mt-2.5 grid grid-cols-1 gap-2 sm:grid-cols-3">
+              {kodaContent.hero.orbitChips.map((chip) => (
+                <div
+                  key={chip.id}
+                  className="flex items-center justify-between rounded-koda-sm border border-koda-border bg-koda-surface/80 px-3.5 py-2 text-xs"
+                >
+                  <span className="font-display font-semibold text-koda-text">{chip.label}</span>
+                  <span className="text-koda-muted">{chip.detail}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </Container>
+    </section>
+  )
+}

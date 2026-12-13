@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 720" fill="none">
+  <defs><linearGradient id="sb" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1B2A4A"/><stop offset="100%" stop-color="#0E121B"/></linearGradient></defs>
+  <rect width="960" height="720" fill="url(#sb)"/>
+  <circle cx="720" cy="180" r="220" fill="#FF5C3A" fill-opacity="0.18"/>
+  <rect x="120" y="340" width="720" height="240" rx="28" fill="#232B3D" stroke="#FFFFFF" stroke-opacity="0.12"/>
+  <rect x="425" y="388" width="110" height="150" rx="16" fill="#DCE3EE"/>
+  <rect x="429" y="392" width="102" height="142" rx="13" fill="#1B2A4A"/>
+  <circle cx="480" cy="463" r="68" stroke="#FF5C3A" stroke-opacity="0.35" stroke-width="2"/>
+  <circle cx="480" cy="463" r="108" stroke="#FF5C3A" stroke-opacity="0.18" stroke-width="1.5"/>
+  <text x="64" y="96" font-family="system-ui, sans-serif" font-size="22" font-weight="600" fill="#F5F3F1">SCENE 01 · BOARDROOM</text>
+  <text x="64" y="676" font-family="system-ui, sans-serif" font-size="14" letter-spacing="2" fill="#A7A3A0">PLACEHOLDER · 960×720</text>
+</svg>

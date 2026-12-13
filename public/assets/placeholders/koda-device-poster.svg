@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" fill="none">
+  <defs>
+    <radialGradient id="g1" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#FF5C3A" stop-opacity="0.28"/>
+      <stop offset="55%" stop-color="#1B2A4A" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#0B0B0D" stop-opacity="1"/>
+    </radialGradient>
+    <linearGradient id="bodyGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#253860"/>
+      <stop offset="50%" stop-color="#1B2A4A"/>
+      <stop offset="100%" stop-color="#121C33"/>
+    </linearGradient>
+    <linearGradient id="rimGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F2F5FA"/>
+      <stop offset="50%" stop-color="#9BA8BF"/>
+      <stop offset="100%" stop-color="#E3E9F2"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="900" fill="url(#g1)"/>
+  <g opacity="0.14" stroke="#FFFFFF" stroke-width="1">
+    <line x1="0" y1="300" x2="1200" y2="300"/>
+    <line x1="0" y1="600" x2="1200" y2="600"/>
+    <line x1="400" y1="0" x2="400" y2="900"/>
+    <line x1="800" y1="0" x2="800" y2="900"/>
+  </g>
+  <ellipse cx="600" cy="710" rx="220" ry="34" fill="#000000" fill-opacity="0.45"/>
+  <rect x="404" y="164" width="392" height="542" rx="46" fill="url(#rimGrad)"/>
+  <rect x="412" y="172" width="376" height="526" rx="40" fill="url(#bodyGrad)"/>
+  <!-- Right edge power button -->
+  <rect x="794" y="330" width="8" height="68" rx="4" fill="#9BA8BF"/>
+  <!-- Mic array dots (subtle) -->
+  <g fill="#8FC9FF" fill-opacity="0.45">
+    <circle cx="465" cy="224" r="3"/><circle cx="555" cy="224" r="3"/><circle cx="645" cy="224" r="3"/><circle cx="735" cy="224" r="3"/>
+    <circle cx="465" cy="646" r="3"/><circle cx="555" cy="646" r="3"/><circle cx="645" cy="646" r="3"/><circle cx="735" cy="646" r="3"/>
+  </g>
+  <!-- KODA inlaid wordmark -->
+  <text x="515" y="612" font-family="system-ui, sans-serif" font-size="44" font-weight="700" letter-spacing="4" fill="#C9CCD4">KOD<tspan fill="#8FC9FF">A</tspan></text>
+  <text x="600" y="820" text-anchor="middle" font-family="system-ui, sans-serif" font-size="18" letter-spacing="3" fill="#A7A3A0">PLACEHOLDER · KODA HARDWARE POSTER (1200×900)</text>
+</svg>

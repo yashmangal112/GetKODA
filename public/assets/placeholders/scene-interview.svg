@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 720" fill="none">
+  <defs><linearGradient id="si" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1E2538"/><stop offset="100%" stop-color="#0D1018"/></linearGradient></defs>
+  <rect width="960" height="720" fill="url(#si)"/>
+  <circle cx="240" cy="520" r="200" fill="#FF5C3A" fill-opacity="0.18"/>
+  <rect x="435" y="295" width="90" height="130" rx="14" fill="#DCE3EE"/>
+  <rect x="439" y="299" width="82" height="122" rx="11" fill="#1B2A4A"/>
+  <path d="M360 360 A120 120 0 0 1 600 360" stroke="#8FC9FF" stroke-opacity="0.4" stroke-width="2"/>
+  <text x="64" y="96" font-family="system-ui, sans-serif" font-size="22" font-weight="600" fill="#F5F3F1">SCENE 05 · INTERVIEW</text>
+  <text x="64" y="676" font-family="system-ui, sans-serif" font-size="14" letter-spacing="2" fill="#A7A3A0">PLACEHOLDER · 960×720</text>
+</svg>

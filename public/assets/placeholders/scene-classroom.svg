@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 720" fill="none">
+  <defs><linearGradient id="sc" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#211D2D"/><stop offset="100%" stop-color="#111018"/></linearGradient></defs>
+  <rect width="960" height="720" fill="url(#sc)"/>
+  <circle cx="480" cy="360" r="240" fill="#FF5C3A" fill-opacity="0.16"/>
+  <rect x="200" y="390" width="560" height="160" rx="20" fill="#242233" stroke="#FFFFFF" stroke-opacity="0.1"/>
+  <rect x="435" y="340" width="90" height="128" rx="14" fill="#DCE3EE"/>
+  <rect x="439" y="344" width="82" height="120" rx="11" fill="#1B2A4A"/>
+  <text x="64" y="96" font-family="system-ui, sans-serif" font-size="22" font-weight="600" fill="#F5F3F1">SCENE 04 · CLASSROOM</text>
+  <text x="64" y="676" font-family="system-ui, sans-serif" font-size="14" letter-spacing="2" fill="#A7A3A0">PLACEHOLDER · 960×720</text>
+</svg>

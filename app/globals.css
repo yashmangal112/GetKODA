@@ -1,0 +1,267 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =====================================================================
+   KODA Dark Design System Tokens
+   ===================================================================== */
+
+:root {
+  color-scheme: dark;
+
+  --koda-bg: #0B0B0D;
+  --koda-bg-elevated: #131316;
+  --koda-surface: #1A1A1F;
+  --koda-surface-2: #232329;
+  --koda-border: rgba(255, 255, 255, 0.08);
+  --koda-border-strong: rgba(255, 255, 255, 0.16);
+  --koda-text: #F5F3F1;
+  --koda-muted: #A7A3A0;
+
+  --koda-primary: #FF5C3A;
+  --koda-primary-hover: #FF7355;
+  --koda-on-primary: #1A0600;
+  --koda-primary-text: #FF7355;
+  --koda-primary-soft: rgba(255, 92, 58, 0.14);
+
+  --koda-device-navy: #1B2A4A;
+  --koda-on-navy: #F5F3F1;
+  --koda-on-navy-muted: #B8C4DA;
+  --koda-glow: #8FC9FF;
+
+  --koda-glass-bg: rgba(20, 20, 24, 0.78);
+  --koda-glass-border: rgba(255, 255, 255, 0.10);
+
+  --koda-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35), 0 4px 12px -4px rgba(0, 0, 0, 0.45);
+  --koda-shadow-md: 0 2px 6px rgba(0, 0, 0, 0.4), 0 18px 40px -12px rgba(0, 0, 0, 0.65);
+  --koda-shadow-lg: 0 6px 14px rgba(0, 0, 0, 0.45), 0 32px 68px -16px rgba(0, 0, 0, 0.80);
+  --koda-shadow-glow: 0 0 32px rgba(255, 92, 58, 0.25);
+
+  --koda-easing: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Original KODA Loader variables */
+  --bg-color: #0B0B0D;
+  --white: #ffffff;
+  --orange: #FF5C3A;
+  --easing-standard: cubic-bezier(0.16, 1, 0.3, 1);
+  --easing-gravity: cubic-bezier(0.34, 1.2, 0.64, 1);
+}
+
+html {
+  background-color: #0B0B0D;
+  color: #F5F3F1;
+  overflow-x: clip;
+  scroll-padding-top: 88px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  background-color: #0B0B0D;
+  color: #F5F3F1;
+  overflow-x: clip;
+  font-feature-settings: "ss01" on, "cv02" on;
+  -webkit-font-smoothing: antialiased;
+}
+
+:where(a[href], button, input, select, textarea, summary, [tabindex]:not([tabindex="-1"])):focus-visible {
+  outline: 2.5px solid var(--koda-primary);
+  outline-offset: 3px;
+}
+
+.material-symbols-outlined {
+  font-variation-settings:
+    "FILL" 0,
+    "wght" 400,
+    "GRAD" 0,
+    "opsz" 24;
+  user-select: none;
+}
+
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+.koda-glass {
+  background: var(--koda-glass-bg);
+  backdrop-filter: blur(18px) saturate(1.2);
+  -webkit-backdrop-filter: blur(18px) saturate(1.2);
+  border: 1px solid var(--koda-glass-border);
+}
+
+.glass-card {
+  background: var(--koda-glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--koda-border);
+  box-shadow: var(--koda-shadow-sm);
+}
+
+.koda-hero-mesh {
+  background:
+    radial-gradient(60% 50% at 50% 45%, rgba(255, 92, 58, 0.18) 0%, rgba(255, 92, 58, 0.04) 45%, transparent 75%),
+    radial-gradient(40% 35% at 22% 20%, rgba(27, 42, 74, 0.25) 0%, transparent 70%);
+}
+
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-space-grotesk);
+  }
+}
+
+.koda-wordmark {
+  font-family: var(--font-space-grotesk);
+  letter-spacing: -0.04em;
+}
+
+.koda-wordmark .accent {
+  color: var(--koda-primary);
+}
+
+.record-glow {
+  box-shadow: var(--koda-shadow-glow);
+}
+
+.koda-section {
+  padding-block: clamp(56px, 7vw, 96px);
+}
+
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: rgba(11, 11, 13, 0.72);
+  backdrop-filter: blur(8px);
+}
+
+/* =====================================================================
+   Original KODA Starting Loader Animation (5s full cycle before reveal)
+   ===================================================================== */
+
+#koda-loader .container {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: clamp(68px, 16vw, 120px);
+  font-weight: 700;
+  font-family: var(--font-space-grotesk);
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+
+#koda-loader .wordmark {
+  display: flex;
+  gap: 4px;
+  position: relative;
+  animation: breathe 5s ease-in-out infinite;
+}
+
+#koda-loader .letter {
+  display: inline-block;
+  opacity: 0;
+}
+
+#koda-loader .k { animation: slideIn 5s var(--easing-standard) infinite 0s; }
+#koda-loader .o { position: relative; animation: slideIn 5s var(--easing-standard) infinite 0.15s; }
+#koda-loader .d { animation: slideIn 5s var(--easing-standard) infinite 0.3s; }
+
+@keyframes slideIn {
+  0% { opacity: 0; transform: translateX(-40px); }
+  12%, 80% { opacity: 1; transform: translateX(0); }
+  90%, 100% { opacity: 0; }
+}
+
+#koda-loader .o::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100px;
+  height: 100px;
+  border: 2px solid var(--orange);
+  border-radius: 50%;
+  transform: translate(-50%, -50%) scale(1);
+  opacity: 0;
+  animation: oPulse 5s ease-out infinite 0.95s;
+}
+
+@keyframes oPulse {
+  0% { transform: translate(-50%, -50%) scale(1); opacity: 0; }
+  2% { opacity: 0.6; }
+  10%, 100% { transform: translate(-50%, -50%) scale(2); opacity: 0; }
+}
+
+#koda-loader .a {
+  color: var(--orange);
+  animation:
+    dropIn 5s var(--easing-gravity) infinite,
+    impactFlash 5s linear infinite;
+}
+
+@keyframes dropIn {
+  0%, 32% { opacity: 0; transform: translateY(-60px); }
+  34%, 80% { opacity: 1; transform: translateY(0); }
+  90%, 100% { opacity: 0; }
+}
+
+@keyframes impactFlash {
+  0%, 43.9% { color: var(--orange); }
+  44% { color: var(--white); }
+  45.2%, 100% { color: var(--orange); }
+}
+
+@keyframes breathe {
+  0%, 44% { transform: scale(1); }
+  50% { transform: scale(1.02); }
+  56%, 100% { transform: scale(1); }
+}
+
+#koda-loader .underline-container {
+  position: absolute;
+  bottom: 0.2em;
+  right: 0;
+  width: 0.7em;
+  height: 2px;
+  overflow: hidden;
+}
+
+#koda-loader .underline {
+  width: 100%;
+  height: 100%;
+  background-color: var(--orange);
+  transform: translateX(-100%);
+  animation:
+    drawLine 5s var(--easing-standard) infinite,
+    finalPulse 5s ease-in-out infinite;
+}
+
+@keyframes drawLine {
+  0%, 56% { transform: translateX(-100%); }
+  64%, 80% { transform: translateX(0); }
+  90%, 100% { transform: translateX(0); opacity: 0; }
+}
+
+@keyframes finalPulse {
+  0%, 64% { opacity: 1; }
+  72% { opacity: 0.6; }
+  80% { opacity: 1; }
+}
