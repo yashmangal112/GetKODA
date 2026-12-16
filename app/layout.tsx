@@ -3,6 +3,7 @@ import { Inter } from 'next/font/google'
 import localFont from 'next/font/local'
 import './globals.css'
 import { kodaContent } from '@/content/koda'
+import KodaLoader from '@/components/KodaLoader'
 import { SmoothScrollProvider } from '@/components/providers/SmoothScrollProvider'
 
 const inter = Inter({
@@ -60,6 +61,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         >
           Skip to main content
         </a>
+        <KodaLoader />
         <SmoothScrollProvider>{children}</SmoothScrollProvider>
       </body>
     </html>

@@ -1,16 +1,20 @@
 'use client'
 
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 /**
- * Original full-screen KODA starting animation:
- * plays one complete 5s animation cycle after visit before fading out (0.6s)
- * and unlocking page scroll so the landing page only opens after loading completes.
+ * Full-screen KODA starting animation mounted at root layout:
+ * plays once on initial site entry (regardless of landing route), locks scroll
+ * until the 5s animation completes, fades out (0.6s), and stays dismissed across
+ * client-side navigation between Home, Privacy, Terms, and Contact.
  */
 export default function KodaLoader() {
   const ref = useRef<HTMLDivElement>(null)
+  const [done, setDone] = useState(false)
 
   useEffect(() => {
+    if (done) return
+
     document.body.style.overflow = 'hidden'
     let hideTimer: ReturnType<typeof setTimeout>
     let removeTimer: ReturnType<typeof setTimeout>
@@ -20,7 +24,7 @@ export default function KodaLoader() {
         if (ref.current) ref.current.style.opacity = '0'
         document.body.style.overflow = ''
         removeTimer = setTimeout(() => {
-          if (ref.current) ref.current.style.display = 'none'
+          setDone(true)
         }, 600)
       }, 5000)
     }
@@ -34,7 +38,9 @@ export default function KodaLoader() {
       window.removeEventListener('load', start)
       document.body.style.overflow = ''
     }
-  }, [])
+  }, [done])
+
+  if (done) return null
 
   return (
     <div

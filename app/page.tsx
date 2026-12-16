@@ -1,5 +1,4 @@
 import { kodaContent } from '@/content/koda'
-import KodaLoader from '@/components/KodaLoader'
 import ParticleBackground from '@/components/ParticleBackground'
 import Navbar from '@/components/Navbar'
 import Hero from '@/components/sections/Hero'
@@ -33,7 +32,6 @@ export default function Home() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
-      <KodaLoader />
       <ParticleBackground />
       <Navbar />
       <main id="main-content" className="relative z-10">
