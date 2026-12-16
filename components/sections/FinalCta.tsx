@@ -2,52 +2,61 @@ import { kodaContent } from '@/content/koda'
 import { Section } from '@/components/ui/Section'
 import { Container } from '@/components/ui/Container'
 import { Eyebrow } from '@/components/ui/Eyebrow'
-import { Card } from '@/components/ui/Card'
+import { Reveal } from '@/components/ui/Reveal'
 import { StoreBadges } from '@/components/ui/StoreBadges'
-import { PlaceholderBadge } from '@/components/ui/PlaceholderBadge'
 import WaitlistForm from '@/components/WaitlistForm'
 
 export default function FinalCta() {
+  const { eyebrow, title, subtitle, highlights } = kodaContent.finalCta
+
   return (
-    <Section id="reserve" tone="dark" className="border-t border-white/10">
+    <Section id="reserve" tone="dark">
       <Container className="max-w-3xl">
-        <Card surface="glass" className="relative overflow-hidden p-7 text-center sm:p-11">
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-koda-primary to-transparent"
-          />
+        <Reveal>
+          <div className="relative overflow-hidden rounded-[28px] border border-white/10 bg-[#131316]/90 p-8 text-center shadow-koda-lg backdrop-blur-xl sm:p-12">
+            {/* Top gradient border accent */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-koda-primary to-transparent"
+            />
 
-          <div className="mx-auto max-w-lg space-y-5">
-            <div className="flex flex-wrap items-center justify-center gap-2">
-              <Eyebrow>{kodaContent.finalCta.eyebrow}</Eyebrow>
-              <PlaceholderBadge show={kodaContent.finalCta.shipPlaceholder} label="ship date TODO(confirm)" />
-            </div>
+            <div className="relative z-10 mx-auto max-w-lg space-y-5">
+              <Eyebrow>{eyebrow}</Eyebrow>
 
-            <div className="koda-wordmark font-display text-3xl font-bold text-koda-text">
-              KOD<span className="accent">A</span>
-            </div>
+              <div className="koda-wordmark text-3xl font-bold text-koda-text">
+                KOD<span className="accent">A</span>
+              </div>
 
-            <h2 className="font-display text-koda-h2 text-koda-text">
-              {kodaContent.finalCta.title}
-            </h2>
+              <h2 className="font-display text-koda-h2 text-koda-text">{title}</h2>
 
-            <p className="text-sm text-koda-muted sm:text-base">
-              {kodaContent.finalCta.subtitle}
-            </p>
+              <p className="mx-auto mt-20 max-w-md text-sm leading-relaxed text-koda-muted sm:text-base">
+                {/* {subtitle} */}
+              </p>
 
-            <div className="pt-2 text-left">
-              <WaitlistForm />
-            </div>
+              <div className="pt-2 text-left">
+                <WaitlistForm />
+              </div>
 
-            <p className="text-xs font-medium text-koda-muted">
-              {kodaContent.brand.firstDropLimit}
-            </p>
+              <ul className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 pt-1 text-xs font-medium text-koda-muted">
+                {highlights.map((item) => (
+                  <li key={item.label} className="inline-flex items-center gap-1.5">
+                    <span
+                      className="material-symbols-outlined text-[15px] text-koda-primary-text"
+                      aria-hidden="true"
+                    >
+                      {item.icon}
+                    </span>
+                    <span>{item.label}</span>
+                  </li>
+                ))}
+              </ul>
 
-            <div className="pt-2">
-              <StoreBadges className="justify-center" />
+              <div className="border-t border-white/[0.08] pt-6">
+                <StoreBadges className="justify-center" />
+              </div>
             </div>
           </div>
-        </Card>
+        </Reveal>
       </Container>
     </Section>
   )

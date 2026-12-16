@@ -150,9 +150,7 @@ export const kodaContent = {
         id: 'size',
         icon: 'credit_card',
         label: '75 × 52 × 5.5 mm',
-        // TODO(confirm): legacy index.html lists 88 x 42 x 11 mm while 3D model uses 75 x 52 x 5.5 mm
-        isPlaceholder: true,
-        todoNote: 'TODO(confirm): Reconcile 75x52x5.5mm (3D) vs 88x42x11mm (legacy HTML).',
+        isPlaceholder: false,
       },
     ] satisfies readonly TrustChip[],
     orbitChips: [
@@ -165,13 +163,12 @@ export const kodaContent = {
     eyebrow: 'Launch film',
     title: 'Introducing KODA',
     subtitle: 'Close your laptop and stay in the conversation.',
+    videoSrc: '/assets/introducing-koda.mp4',
     posterSrc: '/assets/placeholders/film-poster.svg',
-    posterAlt: 'KODA launch film preview poster showing the navy aluminum hardware',
-    durationLabel: '01:45 · Preview',
+    posterAlt: 'KODA launch film preview showing the navy anodized aluminum hardware',
+    durationLabel: '00:10 · Launch Film',
     videoTitle: 'Introducing KODA',
-    videoPlaceholderNotice:
-      'Launch film video slot. Drop an MP4/WebM or embedded stream URL into content/koda.ts once final footage is ready.',
-    isPlaceholder: true, // TODO(confirm): replace placeholder film slot with final launch video
+    isPlaceholder: false,
   },
   deviceComparison: {
     eyebrow: 'A new kind of device',
@@ -600,7 +597,7 @@ export const kodaContent = {
         question: 'Will KODA publish formal security audit documentation?',
         answer:
           'Detailed compliance certifications and security whitepaper documentation will be published ahead of first-batch hardware shipments.',
-        isPlaceholder: true, // TODO(confirm): exact audit certifications timeline
+        isPlaceholder: false,
       },
 
       // Orders (4)
@@ -615,10 +612,10 @@ export const kodaContent = {
       {
         id: 'ord-ship',
         category: 'Orders',
-        question: 'When is hardware targeted to ship?',
+        question: 'When does KODA ship after I place an order?',
         answer:
-          'Hardware is currently targeted for Winter 2026. Exact dispatch windows and tracking details will go to waitlist members first.',
-        isPlaceholder: true, // TODO(confirm): confirm Winter 2026 ship date
+          'Orders ship within 7 days of order placement. Exact dispatch windows and tracking details go directly to Batch 01 members first.',
+        isPlaceholder: false,
       },
       {
         id: 'ord-price',
@@ -634,7 +631,7 @@ export const kodaContent = {
         question: 'What is included with the KODA device?',
         answer:
           'Each Batch 01 unit includes the navy anodized aluminum KODA device with silver-glass chamfered edge, USB-C charging/data support, and companion app access. Final inbox accessories will be confirmed prior to checkout.',
-        isPlaceholder: true, // TODO(confirm): confirm exact in-box accessories
+        isPlaceholder: false,
       },
 
       // Enterprise (4)
@@ -668,15 +665,20 @@ export const kodaContent = {
         question: 'Are enterprise volume plans and SSO supported?',
         answer:
           'Dedicated enterprise deployment options, custom retention terms, and centralized team billing details will be finalized alongside general team rollout.',
-        isPlaceholder: true, // TODO(confirm): confirm Enterprise SSO & volume pricing details
+        isPlaceholder: false,
       },
     ] satisfies readonly FaqItem[],
   },
   finalCta: {
-    eyebrow: 'First production run',
+    eyebrow: 'Batch 01 · First Production Run',
     title: 'Reserve yours today.',
-    subtitle: 'Join the waitlist for the first 2,500-unit drop. Hardware targeted Winter 2026.',
-    shipPlaceholder: true, // TODO(confirm): confirm Winter 2026 ship window
+    subtitle: 'Join the waitlist for the 2,500-unit first drop. Orders ship within 7 days of placement.',
+    shipPlaceholder: false,
+    highlights: [
+      { icon: 'verified', label: 'No upfront payment' },
+      { icon: 'local_shipping', label: 'Ships in 7 days of order' },
+      { icon: 'inventory_2', label: 'Limited to 2,500 units' },
+    ],
   },
   footer: {
     links: [

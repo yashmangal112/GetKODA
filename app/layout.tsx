@@ -37,7 +37,11 @@ export const metadata: Metadata = {
     description: kodaContent.seo.description,
     images: [kodaContent.seo.ogImage],
   },
-  icons: { icon: '/assets/placeholders/koda-device-poster.svg' },
+  icons: {
+    icon: '/assets/favicon.png',
+    shortcut: '/assets/favicon.png',
+    apple: '/assets/favicon.png',
+  },
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

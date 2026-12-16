@@ -15,7 +15,10 @@ const TONE_CLASSES: Record<NonNullable<SectionProps['tone']>, string> = {
 
 export function Section({ id, children, className = '', tone = 'dark' }: SectionProps) {
   return (
-    <section id={id} className={`koda-section relative overflow-x-clip ${TONE_CLASSES[tone]} ${className}`}>
+    <section
+      id={id}
+      className={`koda-section relative overflow-x-clip border-t border-white/[0.06] ${TONE_CLASSES[tone]} ${className}`}
+    >
       {children}
     </section>
   )

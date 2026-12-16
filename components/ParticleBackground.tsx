@@ -28,7 +28,7 @@ export default function ParticleBackground() {
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
     const dots: Dot[] = []
-    const count = 42
+    const count = 26
 
     const resize = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2)
@@ -121,7 +121,7 @@ export default function ParticleBackground() {
     <canvas
       ref={canvasRef}
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-0 opacity-65"
+      className="pointer-events-none fixed inset-0 z-0 opacity-40"
     />
   )
 }

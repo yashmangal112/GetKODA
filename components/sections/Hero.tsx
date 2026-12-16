@@ -5,7 +5,6 @@ import { kodaContent } from '@/content/koda'
 import { Container } from '@/components/ui/Container'
 import { Eyebrow } from '@/components/ui/Eyebrow'
 import { Button } from '@/components/ui/Button'
-import { PlaceholderBadge } from '@/components/ui/PlaceholderBadge'
 import KodaViewerClient from '@/components/three/KodaViewerClient'
 
 export default function Hero() {
@@ -57,13 +56,13 @@ export default function Hero() {
     <section
       id="overview"
       ref={sectionRef}
-      className="koda-hero-mesh relative overflow-x-clip bg-koda-bg pt-24 pb-14 text-koda-text sm:pt-32 sm:pb-20"
+      className="koda-hero-mesh relative overflow-x-clip bg-koda-bg pb-16 pt-28 text-koda-text sm:pb-20 sm:pt-36"
     >
       <Container className="relative z-10">
         <div className="mx-auto max-w-3xl text-center">
           <Eyebrow>{kodaContent.hero.eyebrow}</Eyebrow>
 
-          <h1 className="mt-5 font-display text-koda-display text-koda-text">
+          <h1 className="mt-4 font-display text-koda-display text-koda-text">
             {kodaContent.hero.headlineLine1}{' '}
             <span className="koda-wordmark">
               KOD<span className="accent">A</span>
@@ -94,7 +93,7 @@ export default function Hero() {
             {kodaContent.hero.trustChips.map((chip) => (
               <li
                 key={chip.id}
-                className="inline-flex items-center gap-1.5 rounded-full border border-koda-border bg-koda-surface/85 px-3 py-1 text-xs font-medium text-koda-text shadow-koda-sm"
+                className="inline-flex items-center gap-1.5 rounded-full border border-koda-border bg-koda-surface/85 px-3 py-1 text-xs font-medium text-koda-text"
               >
                 <span
                   className="material-symbols-outlined text-[14px] text-koda-primary-text"
@@ -103,7 +102,6 @@ export default function Hero() {
                   {chip.icon}
                 </span>
                 <span>{chip.label}</span>
-                <PlaceholderBadge show={Boolean(chip.isPlaceholder)} />
               </li>
             ))}
           </ul>
@@ -113,7 +111,7 @@ export default function Hero() {
         <div
           onPointerMove={handlePointerMove}
           onPointerLeave={() => setPointerOffset({ x: 0, y: 0 })}
-          className="relative mx-auto mt-9 max-w-4xl sm:mt-11"
+          className="relative mx-auto mt-10 max-w-5xl sm:mt-12"
         >
           <div
             aria-hidden="true"
@@ -167,11 +165,11 @@ export default function Hero() {
               />
             </div>
 
-            <div className="mt-2.5 grid grid-cols-1 gap-2 sm:grid-cols-3">
+            <div className="mt-1 grid grid-cols-1 divide-y divide-koda-border border-t border-koda-border sm:grid-cols-3 sm:divide-x sm:divide-y-0">
               {kodaContent.hero.orbitChips.map((chip) => (
                 <div
                   key={chip.id}
-                  className="flex items-center justify-between rounded-koda-sm border border-koda-border bg-koda-surface/80 px-3.5 py-2 text-xs"
+                  className="flex items-center justify-between px-4 py-2.5 text-xs"
                 >
                   <span className="font-display font-semibold text-koda-text">{chip.label}</span>
                   <span className="text-koda-muted">{chip.detail}</span>

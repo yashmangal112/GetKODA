@@ -138,7 +138,7 @@ body {
 }
 
 .koda-section {
-  padding-block: clamp(56px, 7vw, 96px);
+  padding-block: clamp(64px, 7.5vw, 108px);
 }
 
 dialog:modal {
