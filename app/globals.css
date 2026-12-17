@@ -54,9 +54,33 @@ html {
   scroll-padding-top: 88px;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  html {
-    scroll-behavior: smooth;
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html.koda-custom-cursor,
+  html.koda-custom-cursor a,
+  html.koda-custom-cursor button,
+  html.koda-custom-cursor [role='button'],
+  html.koda-custom-cursor [data-cursor] {
+    cursor: none !important;
+  }
+
+  html.koda-custom-cursor input,
+  html.koda-custom-cursor textarea,
+  html.koda-custom-cursor select,
+  html.koda-custom-cursor [contenteditable='true'] {
+    cursor: text !important;
   }
 }
 

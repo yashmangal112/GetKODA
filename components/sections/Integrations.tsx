@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { motion } from 'framer-motion'
 import { kodaContent } from '@/content/koda'
 import { Section } from '@/components/ui/Section'
 import { Container } from '@/components/ui/Container'
@@ -62,7 +63,7 @@ export default function Integrations() {
                 />
               </div>
 
-              {/* SVG Convergence Lines */}
+              {/* SVG Convergence Lines — drawn smoothly on scroll */}
               <div className="hidden lg:col-span-3 lg:block" aria-hidden="true">
                 <svg viewBox="0 0 240 280" className="h-64 w-full overflow-visible">
                   {[28, 74, 120, 166, 212, 256].map((y, idx) => {
@@ -70,11 +71,19 @@ export default function Integrations() {
                     const isSelected = kodaContent.integrations.nodes[idx]?.id === selectedId
                     return (
                       <g key={y}>
-                        <path
+                        <motion.path
                           d={path}
                           fill="none"
-                          stroke="var(--koda-border-strong)"
-                          strokeWidth="1.5"
+                          stroke={isSelected ? 'rgba(255, 92, 58, 0.45)' : 'var(--koda-border-strong)'}
+                          strokeWidth={isSelected ? '2' : '1.5'}
+                          initial={{ pathLength: 0, opacity: 0.25 }}
+                          whileInView={{ pathLength: 1, opacity: 1 }}
+                          viewport={{ once: true, amount: 0.35 }}
+                          transition={{
+                            duration: 0.9,
+                            delay: idx * 0.08,
+                            ease: [0.16, 1, 0.3, 1],
+                          }}
                         />
                         <path
                           d={path}
@@ -101,6 +110,7 @@ export default function Integrations() {
                       <button
                         key={node.id}
                         type="button"
+                        data-cursor="select"
                         onClick={() => setSelectedId(node.id)}
                         aria-pressed={active}
                         className={`flex flex-col items-start rounded-koda-sm border p-3.5 text-left transition-all duration-200 ${

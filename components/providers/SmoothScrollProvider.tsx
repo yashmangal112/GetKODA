@@ -1,15 +1,50 @@
 'use client'
 
 import { useEffect } from 'react'
+import Lenis from 'lenis'
+import { MotionConfig } from 'framer-motion'
+
+declare global {
+  interface Window {
+    __kodaScrollVelocity?: number
+  }
+}
 
 /**
- * Lightweight smooth-anchor & reduced-motion guard.
- * Uses native smooth scrolling (`scroll-behavior: smooth` guarded by prefers-reduced-motion)
- * so sticky/pinned sections remain responsive with zero third-party bundle overhead.
+ * Smooth inertia scrolling (Lenis, lerp: 0.09) + global Framer Motion reduced-motion policy.
+ * - Keeps native touch scrolling on phones & tablets (syncTouch: false)
+ * - Disables Lenis automatically when prefers-reduced-motion: reduce is active
+ * - Prevents interference inside native <dialog> modals
  */
 export function SmoothScrollProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)')
+    let lenis: Lenis | null = null
+    let rafId = 0
+
+    const initLenis = () => {
+      if (mq.matches) return
+      lenis = new Lenis({
+        lerp: 0.09,
+        smoothWheel: true,
+        syncTouch: false,
+        wheelMultiplier: 0.95,
+        prevent: (node) => Boolean(node.closest('dialog')),
+      })
+
+      lenis.on('scroll', (instance) => {
+        window.__kodaScrollVelocity = instance.velocity
+      })
+
+      const raf = (time: number) => {
+        lenis?.raf(time)
+        rafId = requestAnimationFrame(raf)
+      }
+      rafId = requestAnimationFrame(raf)
+    }
+
+    initLenis()
+
     const handleHashClick = (event: MouseEvent) => {
       const target = event.target as HTMLElement | null
       const anchor = target?.closest<HTMLAnchorElement>('a[href^="#"]')
@@ -18,19 +53,48 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
       if (!id) return
       const section = document.getElementById(id)
       if (!section) return
+
       event.preventDefault()
-      section.scrollIntoView({
-        behavior: mq.matches ? 'auto' : 'smooth',
-        block: 'start',
-      })
+      if (lenis && !mq.matches) {
+        lenis.scrollTo(section, {
+          offset: -88,
+          duration: 1.05,
+          easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        })
+      } else {
+        section.scrollIntoView({
+          behavior: 'auto',
+          block: 'start',
+        })
+      }
+
       if (history.replaceState) {
         history.replaceState(null, '', `#${id}`)
       }
     }
 
+    const handleMotionChange = () => {
+      if (mq.matches) {
+        cancelAnimationFrame(rafId)
+        lenis?.destroy()
+        lenis = null
+        window.__kodaScrollVelocity = 0
+      } else if (!lenis) {
+        initLenis()
+      }
+    }
+
     document.addEventListener('click', handleHashClick)
-    return () => document.removeEventListener('click', handleHashClick)
+    mq.addEventListener('change', handleMotionChange)
+
+    return () => {
+      cancelAnimationFrame(rafId)
+      lenis?.destroy()
+      window.__kodaScrollVelocity = 0
+      document.removeEventListener('click', handleHashClick)
+      mq.removeEventListener('change', handleMotionChange)
+    }
   }, [])
 
-  return <>{children}</>
+  return <MotionConfig reducedMotion="user">{children}</MotionConfig>
 }

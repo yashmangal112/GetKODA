@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
+import { motion, AnimatePresence } from 'framer-motion'
 import { kodaContent, type WalkthroughStep } from '@/content/koda'
 import { Section } from '@/components/ui/Section'
 import { Container } from '@/components/ui/Container'
@@ -13,6 +14,7 @@ export default function Walkthrough() {
   const [activeId, setActiveId] = useState<WalkthroughStep['id']>('place')
   const [viewMode, setViewMode] = useState<'live' | 'app'>('live')
   const stepRefs = useRef<Record<string, HTMLButtonElement | null>>({})
+  const manualModeRef = useRef(false)
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -20,11 +22,16 @@ export default function Walkthrough() {
         for (const entry of entries) {
           if (entry.isIntersecting) {
             const id = entry.target.getAttribute('data-step-id') as WalkthroughStep['id'] | null
-            if (id) setActiveId(id)
+            if (id) {
+              setActiveId(id)
+              if (!manualModeRef.current) {
+                setViewMode(id === 'place' || id === 'transcript' ? 'live' : 'app')
+              }
+            }
           }
         }
       },
-      { rootMargin: '-38% 0px -45% 0px', threshold: 0.1 },
+      { rootMargin: '-36% 0px -44% 0px', threshold: 0.1 },
     )
 
     for (const el of Object.values(stepRefs.current)) {
@@ -38,6 +45,7 @@ export default function Walkthrough() {
     kodaContent.walkthrough.steps.find((s) => s.id === activeId) ?? kodaContent.walkthrough.steps[0]
 
   const handleStepClick = (id: WalkthroughStep['id']) => {
+    manualModeRef.current = false
     setActiveId(id)
     setViewMode(id === 'place' || id === 'transcript' ? 'live' : 'app')
   }
@@ -60,7 +68,10 @@ export default function Walkthrough() {
             <div className="inline-flex w-fit rounded-full border border-koda-border bg-koda-surface p-1">
               <button
                 type="button"
-                onClick={() => setViewMode('live')}
+                onClick={() => {
+                  manualModeRef.current = true
+                  setViewMode('live')
+                }}
                 aria-pressed={viewMode === 'live'}
                 className={`min-h-[36px] rounded-full px-4 py-1.5 text-xs font-semibold transition-colors ${
                   viewMode === 'live'
@@ -73,6 +84,7 @@ export default function Walkthrough() {
               <button
                 type="button"
                 onClick={() => {
+                  manualModeRef.current = true
                   setViewMode('app')
                   if (activeId === 'place') setActiveId('summary')
                 }}
@@ -102,14 +114,23 @@ export default function Walkthrough() {
                   }}
                   type="button"
                   data-step-id={step.id}
+                  data-cursor="select"
                   onClick={() => handleStepClick(step.id)}
                   aria-pressed={active}
-                  className={`block w-full rounded-koda-md border p-5 text-left transition-all duration-300 ease-koda ${
+                  className={`relative block w-full overflow-hidden rounded-koda-md border p-5 text-left transition-colors duration-300 ease-koda ${
                     active
                       ? 'border-koda-primary/50 bg-koda-surface shadow-koda-md'
                       : 'border-koda-border bg-koda-surface/50 opacity-75 hover:bg-koda-surface hover:opacity-100'
                   }`}
                 >
+                  {active && (
+                    <motion.span
+                      layoutId="koda-walkthrough-indicator"
+                      aria-hidden="true"
+                      className="absolute inset-y-4 left-0 w-[3px] rounded-r-full bg-koda-primary"
+                      transition={{ type: 'spring', stiffness: 360, damping: 32 }}
+                    />
+                  )}
                   <span className="flex items-center justify-between gap-3">
                     <span className="font-mono text-xs font-semibold text-koda-primary-text">
                       {step.stepNumber} · {step.subtitle}
@@ -134,16 +155,34 @@ export default function Walkthrough() {
 
           {/* Right: Live Hardware + Transcript Stage or Companion App Mockup */}
           <div className="lg:sticky lg:top-24 lg:col-span-7">
-            {viewMode === 'live' ? (
-              <LiveTranscriptVisual />
-            ) : (
-              <PhoneMockup
-                activeStep={activeId}
-                title={currentStep.mockTitle}
-                badge={currentStep.mockBadge}
-                onSelectStep={(id) => setActiveId(id)}
-              />
-            )}
+            <AnimatePresence mode="wait">
+              {viewMode === 'live' ? (
+                <motion.div
+                  key="live"
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -12 }}
+                  transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+                >
+                  <LiveTranscriptVisual />
+                </motion.div>
+              ) : (
+                <motion.div
+                  key="app"
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -12 }}
+                  transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+                >
+                  <PhoneMockup
+                    activeStep={activeId}
+                    title={currentStep.mockTitle}
+                    badge={currentStep.mockBadge}
+                    onSelectStep={(id) => setActiveId(id)}
+                  />
+                </motion.div>
+              )}
+            </AnimatePresence>
           </div>
         </div>
       </Container>

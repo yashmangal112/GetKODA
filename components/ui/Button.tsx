@@ -63,8 +63,8 @@ export function Button(props: ButtonProps) {
     }
     if (reducedMotionRef.current) return
     const rect = e.currentTarget.getBoundingClientRect()
-    const x = ((e.clientX - rect.left) / rect.width - 0.5) * 8
-    const y = ((e.clientY - rect.top) / rect.height - 0.5) * 6
+    const x = ((e.clientX - rect.left) / rect.width - 0.5) * 12
+    const y = ((e.clientY - rect.top) / rect.height - 0.5) * 8
     setOffset({ x, y })
   }
 

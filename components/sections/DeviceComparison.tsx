@@ -99,6 +99,8 @@ interface ComparisonCardProps {
 function ComparisonCard({ card, isActive, onActivate, onRelease }: ComparisonCardProps) {
   return (
     <article
+      data-cursor="select"
+      data-cursor-surface="light"
       className={`koda-cmp-card ${isActive ? 'on' : ''}`}
       tabIndex={0}
       onMouseEnter={onActivate}

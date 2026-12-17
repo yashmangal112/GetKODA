@@ -1,4 +1,8 @@
-import { kodaContent } from '@/content/koda'
+'use client'
+
+import { useRef } from 'react'
+import { motion, useScroll, useTransform } from 'framer-motion'
+import { kodaContent, type SceneItem } from '@/content/koda'
 import { Section } from '@/components/ui/Section'
 import { Container } from '@/components/ui/Container'
 import { Eyebrow } from '@/components/ui/Eyebrow'
@@ -123,6 +127,18 @@ const SCENE_MARKUP: Record<string, string> = {
 }
 
 export default function RealLifeScenes() {
+  const trackRef = useRef<HTMLDivElement>(null)
+  const { scrollYProgress } = useScroll({
+    target: trackRef,
+    offset: ['start end', 'end start'],
+  })
+
+  const row1X = useTransform(scrollYProgress, [0, 1], [16, -16])
+  const row2X = useTransform(scrollYProgress, [0, 1], [-16, 16])
+
+  const row1 = kodaContent.realLifeScenes.scenes.slice(0, 3)
+  const row2 = kodaContent.realLifeScenes.scenes.slice(3)
+
   return (
     <Section id="scenes" tone="dark-elevated">
       <style>{`
@@ -195,39 +211,50 @@ export default function RealLifeScenes() {
           </div>
         </Reveal>
 
-        <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {kodaContent.realLifeScenes.scenes.map((scene, idx) => {
-            const isWide = scene.size === 'wide'
-            const viewBoxWidth = isWide ? 600 : 290
-            const spanClass = isWide ? 'sm:col-span-2 lg:col-span-2' : 'col-span-1'
+        <div ref={trackRef} className="mt-8 space-y-4">
+          {[
+            { scenes: row1, x: row1X, offset: 0 },
+            { scenes: row2, x: row2X, offset: 3 },
+          ].map((row, rowIdx) => (
+            <motion.div
+              key={rowIdx}
+              style={{ x: row.x }}
+              className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4"
+            >
+              {row.scenes.map((scene: SceneItem, idx: number) => {
+                const isWide = scene.size === 'wide'
+                const viewBoxWidth = isWide ? 600 : 290
+                const spanClass = isWide ? 'sm:col-span-2 lg:col-span-2' : 'col-span-1'
 
-            return (
-              <Reveal key={scene.id} delayMs={idx * 60} className={spanClass}>
-                <article className="koda-room-card">
-                  <svg
-                    className="absolute inset-0 h-full w-full"
-                    viewBox={`0 0 ${viewBoxWidth} 300`}
-                    preserveAspectRatio="xMidYMid slice"
-                    role="img"
-                    aria-label={scene.alt}
-                    dangerouslySetInnerHTML={{ __html: SCENE_MARKUP[scene.id] ?? '' }}
-                  />
+                return (
+                  <Reveal key={scene.id} delayMs={(idx + row.offset) * 60} className={spanClass}>
+                    <article className="koda-room-card">
+                      <svg
+                        className="absolute inset-0 h-full w-full"
+                        viewBox={`0 0 ${viewBoxWidth} 300`}
+                        preserveAspectRatio="xMidYMid slice"
+                        role="img"
+                        aria-label={scene.alt}
+                        dangerouslySetInnerHTML={{ __html: SCENE_MARKUP[scene.id] ?? '' }}
+                      />
 
-                  <div className="relative z-10 flex h-full flex-col justify-end p-5 text-[#f3f1ed]">
-                    <div className="mb-3 flex items-center">
-                      <span className="rounded-[14px] bg-white/15 px-3 py-1 text-xs font-semibold backdrop-blur-md">
-                        {scene.tag}
-                      </span>
-                    </div>
-                    <h3 className="font-display text-[22px] font-bold tracking-tight">
-                      {scene.title}
-                    </h3>
-                    <p className="mt-1.5 text-sm leading-snug text-[#cfcdc8]">{scene.subtitle}</p>
-                  </div>
-                </article>
-              </Reveal>
-            )
-          })}
+                      <div className="relative z-10 flex h-full flex-col justify-end p-5 text-[#f3f1ed]">
+                        <div className="mb-3 flex items-center">
+                          <span className="rounded-[14px] bg-white/15 px-3 py-1 text-xs font-semibold backdrop-blur-md">
+                            {scene.tag}
+                          </span>
+                        </div>
+                        <h3 className="font-display text-[22px] font-bold tracking-tight">
+                          {scene.title}
+                        </h3>
+                        <p className="mt-1.5 text-sm leading-snug text-[#cfcdc8]">{scene.subtitle}</p>
+                      </div>
+                    </article>
+                  </Reveal>
+                )
+              })}
+            </motion.div>
+          ))}
         </div>
       </Container>
     </Section>

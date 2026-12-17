@@ -2,6 +2,12 @@
 
 import { useEffect, useRef, useState } from 'react'
 
+declare global {
+  interface Window {
+    __kodaIntroDone?: boolean
+  }
+}
+
 /**
  * Full-screen KODA starting animation mounted at root layout:
  * plays once on initial site entry (regardless of landing route), locks scroll
@@ -23,6 +29,8 @@ export default function KodaLoader() {
       hideTimer = setTimeout(() => {
         if (ref.current) ref.current.style.opacity = '0'
         document.body.style.overflow = ''
+        window.__kodaIntroDone = true
+        window.dispatchEvent(new CustomEvent('koda:intro-ready'))
         removeTimer = setTimeout(() => {
           setDone(true)
         }, 600)

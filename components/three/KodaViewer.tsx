@@ -402,6 +402,7 @@ return (
           type="button"
           className="koda-pin"
           data-active={active === id}
+          data-cursor={id === 'power' ? 'power' : 'hotspot'}
           aria-label={FEATURES[id].title}
           onMouseEnter={() => setActive(id)}
           onMouseLeave={() => setActive(null)}
@@ -738,7 +739,7 @@ export default function KodaViewer({
   const envMult = isLight ? 1.45 : 1
 
   return (
-    <div className="relative h-full w-full">
+    <div data-cursor="drag-3d" className="relative h-full w-full">
       <Canvas
         camera={{ position: [5.4, 13.4, 8.8], fov: 38, near: 1, far: 60 }}
         dpr={[1.5, 2.5]}
@@ -840,6 +841,7 @@ export default function KodaViewer({
           <div className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-3 p-2">
             <button
               type="button"
+              data-cursor="power"
               onClick={toggle}
               aria-pressed={on}
               className="pointer-events-auto koda-glass flex min-h-[36px] items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-medium text-koda-text shadow-koda-sm transition-colors duration-200 hover:bg-koda-surface-2"

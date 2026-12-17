@@ -40,7 +40,10 @@ export default function FilmSection() {
           </Reveal>
 
           <Reveal delayMs={100}>
-            <div className="group relative mt-7 overflow-hidden rounded-koda-lg border border-koda-border bg-koda-device-navy shadow-koda-lg">
+            <div
+              data-cursor="play"
+              className="group relative mt-7 overflow-hidden rounded-koda-lg border border-koda-border bg-koda-device-navy shadow-koda-lg"
+            >
               <div className="relative aspect-video w-full overflow-hidden">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
