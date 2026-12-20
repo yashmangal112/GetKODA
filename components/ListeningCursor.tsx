@@ -112,7 +112,7 @@ export default function ListeningCursor() {
     }
 
     const onPointerMove = (e: PointerEvent) => {
-      if (e.pointerType !== 'mouse') {
+      if (e.pointerType !== 'mouse' || document.querySelector('dialog[open]')) {
         if (visibleRef.current) {
           visibleRef.current = false
           setVisible(false)

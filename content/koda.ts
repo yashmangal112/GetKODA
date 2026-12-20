@@ -54,13 +54,11 @@ export interface SceneItem extends PlaceholderMeta {
 }
 
 export interface WalkthroughStep {
-  readonly id: 'place' | 'transcript' | 'summary' | 'ask'
+  readonly id: 'meetings' | 'transcript' | 'actions' | 'ask'
   readonly stepNumber: string
   readonly title: string
   readonly subtitle: string
   readonly description: string
-  readonly mockTitle: string
-  readonly mockBadge: string
 }
 
 export interface IntegrationNode extends PlaceholderMeta {
@@ -164,7 +162,7 @@ export const kodaContent = {
     title: 'Introducing KODA',
     subtitle: 'Close your laptop and stay in the conversation.',
     videoSrc: '/assets/introducing-koda.mp4',
-    posterSrc: '/assets/placeholders/film-poster.svg',
+    posterSrc: '/assets/koda-device-live.png',
     posterAlt: 'KODA launch film preview showing the navy anodized aluminum hardware',
     durationLabel: '00:10 · Launch Film',
     videoTitle: 'Introducing KODA',
@@ -328,34 +326,28 @@ export const kodaContent = {
     subtitle: 'KODA is model-agnostic, always using the best tool for the thought.',
     steps: [
       {
-        id: 'place',
+        id: 'meetings',
         stepNumber: '01',
-        title: 'Live transcript + device',
-        subtitle: 'Real-time speaker capture',
+        title: 'All meetings',
+        subtitle: 'Instant hardware sync',
         description:
-          'Place KODA on the table and tap once. Words stream live with speaker separation and highlighted commitments.',
-        mockTitle: 'Product roadmap sync',
-        mockBadge: 'Live · 24m',
+          'Open the app to see every live and finished conversation synced straight from KODA on the table.',
       },
       {
         id: 'transcript',
         stepNumber: '02',
-        title: 'Model-agnostic routing',
-        subtitle: 'Best model per task',
+        title: 'Live transcript',
+        subtitle: 'Real-time speaker capture',
         description:
-          'KODA never locks you into one model—routing transcription, speaker labels, and reasoning to the best tool for each job.',
-        mockTitle: 'Transcript · 4–5 Voices',
-        mockBadge: '12 mics',
+          'Every word streams live with voice separation and highlighted commitments as the room talks.',
       },
       {
-        id: 'summary',
+        id: 'actions',
         stepNumber: '03',
-        title: 'Summaries & action items',
-        subtitle: 'Owners & deadlines',
+        title: 'Action items',
+        subtitle: 'Tasks, owners & edits',
         description:
-          'Key decisions and highlighted follow-ups are extracted automatically and queued for Jira, Slack, Notion, Docs, Tasks, and Calendar.',
-        mockTitle: 'Launch Readiness',
-        mockBadge: '3 actions',
+          'Review extracted action items, push updates to Calendar, Tasks, and Docs, and label voices in one tap.',
       },
       {
         id: 'ask',
@@ -363,9 +355,7 @@ export const kodaContent = {
         title: 'Ask KODA',
         subtitle: 'Cross-meeting memory',
         description:
-          'Ask plain questions across weeks of conversations and jump straight to the exact decision and timestamp.',
-        mockTitle: 'Ask KODA',
-        mockBadge: 'Memory',
+          'Ask plain questions in the drawer to pull decisions, owners, and deadlines straight from any meeting.',
       },
     ] satisfies readonly WalkthroughStep[],
   },

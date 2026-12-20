@@ -6,18 +6,10 @@ import { Button } from '@/components/ui/Button'
 import { StoreBadges } from '@/components/ui/StoreBadges'
 
 export default function Navbar() {
-  const [compact, setCompact] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
   const [appMenuOpen, setAppMenuOpen] = useState(false)
   const appMenuRef = useRef<HTMLDivElement>(null)
   const mobileCloseRef = useRef<HTMLButtonElement>(null)
-
-  useEffect(() => {
-    const onScroll = () => setCompact(window.scrollY > 40)
-    onScroll()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
 
   useEffect(() => {
     const onDocClick = (e: MouseEvent) => {
@@ -47,14 +39,10 @@ export default function Navbar() {
 
   return (
     <>
-      <header className="pointer-events-none fixed inset-x-0 top-0 z-50 flex justify-center px-3 pt-3 sm:px-6 sm:pt-4">
+      <header className="pointer-events-none absolute inset-x-0 top-0 z-50 flex justify-center px-3 pt-3 sm:px-6 sm:pt-4">
         <nav
           aria-label="Primary"
-          className={`pointer-events-auto flex w-full items-center justify-between rounded-full border border-white/10 bg-[#131316]/85 text-[#F5F3F1] backdrop-blur-xl transition-all duration-300 ease-koda ${
-            compact
-              ? 'max-w-[980px] px-4 py-2 shadow-koda-md'
-              : 'max-w-[1280px] px-4 py-2.5 sm:px-6 shadow-koda-sm'
-          }`}
+          className="pointer-events-auto flex w-full max-w-[1280px] items-center justify-between rounded-full border border-white/10 bg-[#131316]/85 px-4 py-2.5 text-[#F5F3F1] shadow-koda-sm backdrop-blur-xl sm:px-6"
         >
           {/* Left: Wordmark */}
           <a

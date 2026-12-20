@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef } from 'react'
+import { createPlaybackController } from '@/lib/visualPlayback'
 
 type SpeakerKey = 'A' | 'B' | 'C' | 'D' | 'E'
 
@@ -96,16 +97,36 @@ function formatStamp(index: number): string {
   return `${hh}:${mm < 10 ? '0' : ''}${mm} AM`
 }
 
+interface LiveTranscriptVisualProps {
+  className?: string
+  active?: boolean
+  onCycleComplete?: () => void
+}
+
 /**
  * Live transcript + KODA hardware stage converted from `Koda live transcript + device (1).html`.
- * Scales cleanly via ResizeObserver and respects prefers-reduced-motion.
+ * Scales cleanly via ResizeObserver, pauses/resumes seamlessly when toggled, and honors prefers-reduced-motion.
  */
-export default function LiveTranscriptVisual() {
+export default function LiveTranscriptVisual({
+  className = '',
+  active = true,
+  onCycleComplete,
+}: LiveTranscriptVisualProps) {
   const containerRef = useRef<HTMLDivElement>(null)
   const stageRef = useRef<HTMLDivElement>(null)
   const innerRef = useRef<HTMLDivElement>(null)
   const minsRef = useRef<HTMLSpanElement>(null)
   const voicesRef = useRef<HTMLSpanElement>(null)
+  const playbackRef = useRef<ReturnType<typeof createPlaybackController> | null>(null)
+  const onCycleRef = useRef(onCycleComplete)
+
+  useEffect(() => {
+    onCycleRef.current = onCycleComplete
+  }, [onCycleComplete])
+
+  useEffect(() => {
+    playbackRef.current?.setActive(active)
+  }, [active])
 
   useEffect(() => {
     const container = containerRef.current
@@ -117,7 +138,7 @@ export default function LiveTranscriptVisual() {
 
     const fit = () => {
       const r = container.getBoundingClientRect()
-      const s = Math.min(r.height / 820, r.width / 760)
+      const s = Math.min(r.height / 810, r.width / 750)
       stage.style.transform = `translate(-50%, -50%) scale(${s})`
     }
 
@@ -125,11 +146,9 @@ export default function LiveTranscriptVisual() {
     ro.observe(container)
     fit()
 
-    let cancelled = false
-    const sleep = (ms: number) =>
-      new Promise<void>((resolve) => {
-        setTimeout(resolve, ms)
-      })
+    const pb = createPlaybackController(active)
+    playbackRef.current = pb
+    const sleep = pb.sleep
 
     const addMsg = (k: number, animate: boolean) => {
       const [speaker] = MESSAGES[k]
@@ -165,13 +184,13 @@ export default function LiveTranscriptVisual() {
       mins.textContent = '25m'
       voices.textContent = '4 Voices'
       return () => {
-        cancelled = true
+        pb.cancel()
         ro.disconnect()
       }
     }
 
     const run = async () => {
-      while (!cancelled) {
+      while (!pb.isCancelled()) {
         inner.innerHTML = ''
         mins.textContent = '24m'
         voices.textContent = '4 Voices'
@@ -183,11 +202,11 @@ export default function LiveTranscriptVisual() {
           const words = parseTokens(MESSAGES[k][1])
           txt.innerHTML = renderHtml(words, words.length)
         }
-        await sleep(1200)
-        if (cancelled) break
+        await sleep(1000)
+        if (pb.isCancelled()) break
 
         for (let k = PRE_COUNT; k < MESSAGES.length; k++) {
-          if (cancelled) break
+          if (pb.isCancelled()) break
           const words = parseTokens(MESSAGES[k][1])
           const txt = addMsg(k, true)
           if (MESSAGES[k][0] === 'E') voices.textContent = '5 Voices'
@@ -197,28 +216,29 @@ export default function LiveTranscriptVisual() {
           }
 
           for (let i = 1; i <= words.length; i++) {
-            if (cancelled) break
+            if (pb.isCancelled()) break
             txt.innerHTML = `${renderHtml(words, i)}<span class="koda-lt-caret"></span>`
-            let delay = 85 + Math.random() * 70
-            if (/[.,?]$/.test(words[i - 1].t)) delay += 200
+            let delay = 75 + Math.random() * 60
+            if (/[.,?]$/.test(words[i - 1].t)) delay += 170
             await sleep(delay)
           }
-          if (cancelled) break
+          if (pb.isCancelled()) break
           txt.innerHTML = renderHtml(words, words.length)
-          await sleep(850)
+          await sleep(750)
         }
-        if (cancelled) break
-        await sleep(1800)
-        if (cancelled) break
+        if (pb.isCancelled()) break
+        await sleep(1400)
+        if (pb.isCancelled()) break
+        onCycleRef.current?.()
         inner.style.opacity = '0'
-        await sleep(700)
+        await sleep(650)
       }
     }
 
-    run()
+    void run()
 
     return () => {
-      cancelled = true
+      pb.cancel()
       ro.disconnect()
     }
   }, [])
@@ -226,7 +246,10 @@ export default function LiveTranscriptVisual() {
   return (
     <div
       ref={containerRef}
-      className="relative aspect-[760/820] w-full max-w-[540px] mx-auto overflow-hidden rounded-koda-lg border border-koda-border bg-[#0b0b0e] shadow-koda-lg"
+      data-paused={active ? 'false' : 'true'}
+      className={`relative bg-transparent ${
+        className || 'aspect-[760/820] w-full max-w-[540px] mx-auto'
+      }`}
     >
       <style>{`
         .koda-lt-stage{position:absolute;left:50%;top:50%;width:740px;height:800px;transform-origin:center;transform:translate(-50%,-50%)}
@@ -262,6 +285,7 @@ export default function LiveTranscriptVisual() {
         .koda-lt-caret{display:inline-block;width:2px;height:18px;margin-left:3px;vertical-align:-3px;background:var(--col);animation:kodaLtBlink .8s steps(1) infinite}
         @keyframes kodaLtBlink{50%{opacity:0}}
         .koda-lt-bar{position:absolute;bottom:8px;left:50%;width:130px;height:5px;margin-left:-65px;border-radius:3px;background:#3a3a40}
+        [data-paused="true"] *,[data-paused="true"] *::before,[data-paused="true"] *::after{animation-play-state:paused!important}
         @media (prefers-reduced-motion:reduce){.koda-lt-ring,.koda-lt-live,.koda-lt-caret{animation:none}}
       `}</style>
 

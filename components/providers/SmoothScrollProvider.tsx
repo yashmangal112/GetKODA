@@ -7,6 +7,10 @@ import { MotionConfig } from 'framer-motion'
 declare global {
   interface Window {
     __kodaScrollVelocity?: number
+    __kodaScrollTo?: (
+      target: number | HTMLElement,
+      options?: { offset?: number; duration?: number },
+    ) => void
   }
 }
 
@@ -41,6 +45,22 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
         rafId = requestAnimationFrame(raf)
       }
       rafId = requestAnimationFrame(raf)
+
+      window.__kodaScrollTo = (target, options) => {
+        if (lenis && !mq.matches) {
+          lenis.scrollTo(target, {
+            offset: options?.offset ?? 0,
+            duration: options?.duration ?? 1.05,
+            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+          })
+          return
+        }
+        const top =
+          typeof target === 'number'
+            ? target
+            : target.getBoundingClientRect().top + window.scrollY + (options?.offset ?? 0)
+        window.scrollTo({ top, behavior: mq.matches ? 'auto' : 'smooth' })
+      }
     }
 
     initLenis()
@@ -91,6 +111,7 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
       cancelAnimationFrame(rafId)
       lenis?.destroy()
       window.__kodaScrollVelocity = 0
+      window.__kodaScrollTo = undefined
       document.removeEventListener('click', handleHashClick)
       mq.removeEventListener('change', handleMotionChange)
     }

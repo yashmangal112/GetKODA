@@ -1,37 +1,11 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import { motion } from 'framer-motion'
 import { kodaContent } from '@/content/koda'
 import { Container } from '@/components/ui/Container'
 import { Eyebrow } from '@/components/ui/Eyebrow'
 import { Button } from '@/components/ui/Button'
 import KodaViewerClient from '@/components/three/KodaViewerClient'
-
-const HERO_EASE = [0.16, 1, 0.3, 1] as const
-
-function MaskedWord({
-  children,
-  delay,
-  ready,
-}: {
-  children: React.ReactNode
-  delay: number
-  ready: boolean
-}) {
-  return (
-    <span className="inline-block overflow-hidden align-bottom">
-      <motion.span
-        className="inline-block"
-        initial={{ y: '108%', opacity: 0 }}
-        animate={ready ? { y: '0%', opacity: 1 } : { y: '108%', opacity: 0 }}
-        transition={{ duration: 0.72, delay, ease: HERO_EASE }}
-      >
-        {children}
-      </motion.span>
-    </span>
-  )
-}
 
 export default function Hero() {
   const sectionRef = useRef<HTMLElement>(null)
@@ -39,24 +13,6 @@ export default function Hero() {
   const [scrollProgress, setScrollProgress] = useState(0)
   const [pointerOffset, setPointerOffset] = useState({ x: 0, y: 0 })
   const [listening, setListening] = useState(false)
-  const [introReady, setIntroReady] = useState(false)
-
-  useEffect(() => {
-    const loaderEl = document.getElementById('koda-loader')
-    if (!loaderEl || window.__kodaIntroDone) {
-      setIntroReady(true)
-      return
-    }
-
-    const onReady = () => setIntroReady(true)
-    window.addEventListener('koda:intro-ready', onReady, { once: true })
-    const safetyTimer = window.setTimeout(() => setIntroReady(true), 5400)
-
-    return () => {
-      window.removeEventListener('koda:intro-ready', onReady)
-      window.clearTimeout(safetyTimer)
-    }
-  }, [])
 
   useEffect(() => {
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)')
@@ -110,9 +66,6 @@ export default function Hero() {
     window.dispatchEvent(new CustomEvent('koda:open-film'))
   }
 
-  const line1Words = kodaContent.hero.headlineLine1.split(' ')
-  const suffixWords = kodaContent.hero.headlineSuffix.split(' ')
-
   return (
     <section
       id="overview"
@@ -121,65 +74,21 @@ export default function Hero() {
     >
       <Container className="relative z-10">
         <div className="mx-auto max-w-3xl text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 10 }}
-            animate={introReady ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
-            transition={{ duration: 0.6, ease: HERO_EASE }}
-          >
-            <Eyebrow>{kodaContent.hero.eyebrow}</Eyebrow>
-          </motion.div>
+          <Eyebrow>{kodaContent.hero.eyebrow}</Eyebrow>
 
           <h1 className="mt-4 font-display text-koda-display text-koda-text">
-            {line1Words.map((word, idx) => (
-              <span key={`l1-${idx}`}>
-                <MaskedWord ready={introReady} delay={0.05 + idx * 0.08}>
-                  {word}
-                </MaskedWord>{' '}
-              </span>
-            ))}
-            <MaskedWord ready={introReady} delay={0.05 + line1Words.length * 0.08}>
-              <span className="koda-wordmark">
-                KOD
-                <motion.span
-                  className="accent inline-block"
-                  initial={{ opacity: 0.45 }}
-                  animate={introReady ? { opacity: 1 } : { opacity: 0.45 }}
-                  transition={{ duration: 0.6, delay: 0.46, ease: HERO_EASE }}
-                >
-                  A
-                </motion.span>
-              </span>
-            </MaskedWord>{' '}
-            {suffixWords.map((word, idx) => (
-              <span key={`sf-${idx}`}>
-                <MaskedWord
-                  ready={introReady}
-                  delay={0.05 + (line1Words.length + 1 + idx) * 0.08}
-                >
-                  <span className={idx === suffixWords.length - 1 ? 'text-white' : undefined}>
-                    {word}
-                  </span>
-                </MaskedWord>
-                {idx < suffixWords.length - 1 ? ' ' : ''}
-              </span>
-            ))}
+            {kodaContent.hero.headlineLine1}{' '}
+            <span className="koda-wordmark">
+              KOD<span className="accent">A</span>
+            </span>{' '}
+            {kodaContent.hero.headlineSuffix}
           </h1>
 
-          <motion.p
-            className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-koda-muted sm:text-base"
-            initial={{ opacity: 0, y: 16 }}
-            animate={introReady ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
-            transition={{ duration: 0.7, delay: 0.34, ease: HERO_EASE }}
-          >
+          <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-koda-muted sm:text-base">
             {kodaContent.hero.subhead}
-          </motion.p>
+          </p>
 
-          <motion.div
-            className="mt-7 flex flex-wrap items-center justify-center gap-3"
-            initial={{ opacity: 0, y: 16 }}
-            animate={introReady ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
-            transition={{ duration: 0.7, delay: 0.42, ease: HERO_EASE }}
-          >
+          <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
             <Button href="#reserve" size="md" magnetic>
               <span>{kodaContent.hero.primaryCta}</span>
               <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
@@ -192,14 +101,9 @@ export default function Hero() {
               </span>
               <span>{kodaContent.hero.secondaryCta}</span>
             </Button>
-          </motion.div>
+          </div>
 
-          <motion.ul
-            className="mt-6 flex flex-wrap items-center justify-center gap-2"
-            initial={{ opacity: 0, y: 14 }}
-            animate={introReady ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 }}
-            transition={{ duration: 0.7, delay: 0.5, ease: HERO_EASE }}
-          >
+          <ul className="mt-6 flex flex-wrap items-center justify-center gap-2">
             {kodaContent.hero.trustChips.map((chip) => (
               <li
                 key={chip.id}
@@ -214,21 +118,14 @@ export default function Hero() {
                 <span>{chip.label}</span>
               </li>
             ))}
-          </motion.ul>
+          </ul>
         </div>
 
         {/* 3D Device Hero Stage */}
-        <motion.div
+        <div
           onPointerMove={handlePointerMove}
           onPointerLeave={() => setPointerOffset({ x: 0, y: 0 })}
           className="relative mx-auto mt-10 max-w-5xl sm:mt-12"
-          initial={{ opacity: 0, y: 28, scale: 0.985 }}
-          animate={
-            introReady
-              ? { opacity: 1, y: 0, scale: 1 }
-              : { opacity: 0, y: 28, scale: 0.985 }
-          }
-          transition={{ duration: 0.85, delay: 0.45, ease: HERO_EASE }}
         >
           <div
             aria-hidden="true"
@@ -296,7 +193,7 @@ export default function Hero() {
               ))}
             </div>
           </div>
-        </motion.div>
+        </div>
       </Container>
     </section>
   )

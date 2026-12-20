@@ -1,15 +1,15 @@
 'use client'
 
-import type { WalkthroughStep } from '@/content/koda'
+type PhoneMockupStepId = 'place' | 'transcript' | 'summary' | 'ask'
 
 interface PhoneMockupProps {
-  activeStep: WalkthroughStep['id']
+  activeStep: PhoneMockupStepId
   title: string
   badge: string
-  onSelectStep?: (step: WalkthroughStep['id']) => void
+  onSelectStep?: (step: PhoneMockupStepId) => void
 }
 
-const TABS: { id: WalkthroughStep['id']; label: string }[] = [
+const TABS: { id: PhoneMockupStepId; label: string }[] = [
   { id: 'place', label: 'Live' },
   { id: 'transcript', label: 'Transcript' },
   { id: 'summary', label: 'Actions' },

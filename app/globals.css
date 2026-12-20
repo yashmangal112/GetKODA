@@ -68,11 +68,11 @@ html.lenis body {
 }
 
 @media (hover: hover) and (pointer: fine) {
-  html.koda-custom-cursor,
-  html.koda-custom-cursor a,
-  html.koda-custom-cursor button,
-  html.koda-custom-cursor [role='button'],
-  html.koda-custom-cursor [data-cursor] {
+  html.koda-custom-cursor:not(:has(dialog[open])),
+  html.koda-custom-cursor:not(:has(dialog[open])) a,
+  html.koda-custom-cursor:not(:has(dialog[open])) button,
+  html.koda-custom-cursor:not(:has(dialog[open])) [role='button'],
+  html.koda-custom-cursor:not(:has(dialog[open])) [data-cursor] {
     cursor: none !important;
   }
 
